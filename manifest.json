@@ -4,14 +4,14 @@
   "version": "1.0.0",
   "description": "Save and access stacks of emojis on Slack!",
   "action": {
-    "default_popup": "popup.html"
+    "default_popup": "frontEnd/popUp.html"
   },
   "permissions": ["storage"],
   "host_permissions": ["https://*.slack.com/*"],
    "content_scripts": [
     {
       "matches": ["https://*.slack.com/*"],
-      "js": ["content.js"], 
+      "js": ["scripts/content.js"], 
       "run_at": "document_idle"
       
     }
