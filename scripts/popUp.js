@@ -1,11 +1,33 @@
-let selectedText = "";
+
 
 document.getElementById("createButton").addEventListener("click", function() {
 
+    let emojis = {};
 
-    // calls the Chrome API to get current active Slack tab, and passes a callback function 
-    chrome.tabs.query({ active: true, currentWindow: true, url: "*://*.slack.com/*"  }, function (tabs) {
+    // first check that the name value exists
+    if (!document.getElementById("stackNameInput").value.trim()) {
+        alert("Please enter a name for your stack.");
+        return;
+    } 
 
+
+
+    // check if the stack name already exists in storage
+  
+    const name = document.getElementById("stackNameInput").value.trim();
+
+
+    chrome.storage.local.get("stacks", function (data) {
+        const stacks = data.stacks || {}; // empty if there is no stack 
+ 
+        if (stacks[name]) {
+           alert("A stack with that name already exists !");
+           return; // returns the if stack already exists 
+        }
+
+
+        // calls the Chrome API to get current active Slack tab, and passes a callback function 
+        chrome.tabs.query({ active: true, currentWindow: true, url: "*://*.slack.com/*"  }, function (tabs) {
 
         //Sends message to content script to request the text the user is slecting 
         chrome.tabs.sendMessage(tabs[0].id,
@@ -19,15 +41,50 @@ document.getElementById("createButton").addEventListener("click", function() {
         }
 
         console.log(response);
+        emojis = response;
+
+
+
+        //check that its not empty 
+        if (emojis && Object.keys(emojis).length > 0) {
+
+            chrome.storage.local.get("stacks", function (data) {
+            
+                const stacks = data.stacks || {};
+            
+                stacks[name] = response;  // adds emojis to new stack 
+            
+                chrome.storage.local.set({ stacks: stacks }, function () {
+                    console.log("saved :)) ", stacks);
+                });
+            
+            });
+
+            
+        } else {
+            alert("No emojis were selected. Please select some emojis in Slack before creating a stack.");
+        }
         
 
         }
-    );
+        );
+
+        
+
+
     
 
-
-
    });
+
+
+
+
+
+    });
+
+
+    
+
 
 
 

@@ -10,17 +10,25 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         const fragment = selection.getRangeAt(0).cloneContents(); // returns a DocumentFragment object
 
         const imgList = fragment.querySelectorAll('img.emoji');
-        const emojiNames = [];
+        const emojis= {};
 
         for (const img of imgList) {
-          emojiNames.push(img.getAttribute('data-stringify-text'));
+          const name = img.getAttribute('data-stringify-text');
+
+          // okay so the format of the backgroundImage is url("https://..."), so I slice off the first 5 characters ( url(") ) and the last 2 characters (") to get just the URL
+          // Regex could also be used, but this may work for now ... 
+          const url = img.style.backgroundImage.slice(5, -2);
+
+          emojis[name] = url;       
+      
+                           
         }
 
         
 
 
 
-       sendResponse(emojiNames);
+       sendResponse(emojis);
      }
 
 });
