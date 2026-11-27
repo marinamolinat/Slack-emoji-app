@@ -1,5 +1,5 @@
 
-
+//create new stacks
 document.getElementById("createButton").addEventListener("click", function() {
 
     let emojis = {};
@@ -56,6 +56,7 @@ document.getElementById("createButton").addEventListener("click", function() {
             
                 chrome.storage.local.set({ stacks: stacks }, function () {
                     console.log("saved :)) ", stacks);
+                    displayStacks();
                 });
             
             });
@@ -89,3 +90,25 @@ document.getElementById("createButton").addEventListener("click", function() {
 
 
 });
+
+
+// display stacks in the popup
+displayStacks();
+function displayStacks() {
+       chrome.storage.local.get("stacks", function (data) {
+           const stacks = data.stacks || {};
+           const list = document.getElementById("stacksContainer");
+ 
+           list.innerHTML = ""; // clear whats there 
+ 
+           for (const name in stacks) {
+               const div = document.createElement("div");
+               div.className = "stackItem";
+
+               div.textContent = name;
+               div.style.backgroundImage = `url(${stacks[name][Object.keys(stacks[name])[0]]})`; // set the background image to the first emoji in the stack
+               list.appendChild(div);
+           }
+       });
+   }
+ 
