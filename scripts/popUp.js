@@ -106,9 +106,34 @@ function displayStacks() {
                div.className = "stackItem";
 
                div.textContent = name;
-               div.style.backgroundImage = `url(${stacks[name][Object.keys(stacks[name])[0]]})`; // set the background image to the first emoji in the stack
+               div.style.backgroundImage = `url(${stacks[name][Object.keys(stacks[name])[0]]})`; // sets the background image to the first emoji in the stack
                list.appendChild(div);
+               div.addEventListener("click", () => showStackDetail(name, stacks[name])); // functionality for clicking
            }
        });
    }
  
+
+// add fucntionality for clicking a stack
+ function showStackDetail(name, emojis) {
+
+       document.getElementById("stacksContainer").style.display = "none";
+       document.getElementById("stackDetail").style.display = "";
+       document.getElementById("stackDetailName").textContent = name;
+ 
+       const container = document.getElementById("emojiContainer");
+       container.innerHTML = "";
+ 
+       for (const emojiName in emojis) {
+           const div = document.createElement("div");
+           div.className = "emojiItem";
+           div.style.backgroundImage = `url(${emojis[emojiName]})`;
+           div.title = emojiName; // hovering shows the name of the emoji
+           div.addEventListener("click", () => {
+             navigator.clipboard.writeText(emojiName);
+
+           });
+           container.appendChild(div);
+       }
+   }
+
