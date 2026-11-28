@@ -17,7 +17,7 @@ body {
        
 }
 
-#newStackButton {
+#newStackButton, #backButton {
     background-color: #E01E5A;
     color: white;
     border: none;

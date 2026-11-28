@@ -132,7 +132,12 @@ function displayStacks() {
 
        document.getElementById("stacksContainer").style.display = "none"; 
        document.getElementById("stackDetail").style.display = "";
-       document.getElementById("stackDetailName").textContent = name;
+       document.getElementById("title").textContent = name;
+       document.getElementById("newStackButton").style.display = "none"; 
+
+
+        // back button functionality
+     document.getElementById("backButton").addEventListener("click", () => location.reload());
  
        const container = document.getElementById("emojiContainer");
        container.innerHTML = "";
