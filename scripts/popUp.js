@@ -1,11 +1,25 @@
 
+
+//prompts the  create modal 
+document.getElementById("newStackButton").addEventListener("click", function() {
+
+ document.getElementById("nameModal").showModal();
+
+}); 
+
 //create new stacks
 document.getElementById("createButton").addEventListener("click", function() {
 
     let emojis = {};
 
+   
+
+    const name = document.getElementById("dialogNameInput").value.trim();
+
+
+
     // first check that the name value exists
-    if (!document.getElementById("stackNameInput").value.trim()) {
+    if (!name) {
         alert("Please enter a name for your stack.");
         return;
     } 
@@ -13,8 +27,6 @@ document.getElementById("createButton").addEventListener("click", function() {
 
 
     // check if the stack name already exists in storage
-  
-    const name = document.getElementById("stackNameInput").value.trim();
 
 
     chrome.storage.local.get("stacks", function (data) {
@@ -99,14 +111,15 @@ function displayStacks() {
            const stacks = data.stacks || {};
            const list = document.getElementById("stacksContainer");
  
-           list.innerHTML = ""; // clear whats there 
+           list.innerHTML = ""; // clears whats there 
  
            for (const name in stacks) {
                const div = document.createElement("div");
                div.className = "stackItem";
 
                div.textContent = name;
-               div.style.backgroundImage = `url(${stacks[name][Object.keys(stacks[name])[0]]})`; // sets the background image to the first emoji in the stack
+               const imgUrl = stacks[name][Object.keys(stacks[name])[0]]; // sets the background image to the first emoji in the stack
+               div.style.backgroundImage =  `linear-gradient(to top, #4A154B, transparent 55%), url(${imgUrl})`;
                list.appendChild(div);
                div.addEventListener("click", () => showStackDetail(name, stacks[name])); // functionality for clicking
            }
@@ -117,20 +130,23 @@ function displayStacks() {
 // add fucntionality for clicking a stack
  function showStackDetail(name, emojis) {
 
-       document.getElementById("stacksContainer").style.display = "none";
+       document.getElementById("stacksContainer").style.display = "none"; 
        document.getElementById("stackDetail").style.display = "";
        document.getElementById("stackDetailName").textContent = name;
  
        const container = document.getElementById("emojiContainer");
        container.innerHTML = "";
- 
+
+
+
+       //display each emoji in the stack
        for (const emojiName in emojis) {
            const div = document.createElement("div");
            div.className = "emojiItem";
            div.style.backgroundImage = `url(${emojis[emojiName]})`;
-           div.title = emojiName; // hovering shows the name of the emoji
+           div.title = emojiName; // hovering shows the name of emoji
            div.addEventListener("click", () => {
-             navigator.clipboard.writeText(emojiName);
+             navigator.clipboard.writeText(emojiName); // copies emoji when clicked 
 
            });
            container.appendChild(div);

@@ -1,47 +1,161 @@
 html {
     width: 300px;
-    height: 400px;
+    height: 450px;
 }
 
+body {
+    background-color: #4A154B;
+    color: white;
+    padding: 5px;
+       font-family: "Lato", sans-serif;
+   
+    margin: 0;
+    box-sizing: border-box;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+       
+}
+
+#newStackButton {
+    background-color: #E01E5A;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+
+    width: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 7px;
+    margin-bottom: 7px;
+
+   
+
+}
+
+#createButton {
+    background-color: #E01E5A;
+    color: white;
+    width: 100%;
+    border: none;
+    padding: 3px 0;
+    font-size: 16px;  
+     height: 30px;
+    
+     min-height: 0;
+
+}
+
+
+#newStackButton svg {
+       width: 20px;
+       height: 20px;
+}
+
+#top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0px;
+
+}
+
+#top h1 {
+    margin-top: 0;
+    font-size: 30px;
+      font-weight: 550;
+}
+
+
+
 #stacksContainer {
-    margin-top: 20px;
-    border: 1px solid #ccc;
+    margin-top: 10px;
+  
+    
     padding: 10px;
-    max-height: 200px;
+    flex: 1;
+    min-height: 0;
+
+
 
 
     overflow-y: auto;
 
     display: grid;
     grid-template-columns: repeat(2, 1fr); 
-    gap: 20px;
+    gap: 10px;
+    align-content: start;
 }
 
 .stackItem {
-    margin: 5px;
+  font-stretch: expanded;
+    font-size: larger;
     aspect-ratio: 1;
-    border-color: rgb(140, 228, 245);
+    border: none;
     border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+
     padding: 10px;
-    border-style: solid;
+    display: flex; 
+     align-items: flex-end; 
+
     background-size: contain;
-     background-repeat: no-repeat;
-       background-position: center;
+    background-repeat: no-repeat;
+    background-position: center;
 
 }
 
 
 
-   #emojiContainer {
+#emojiContainer {
        display: grid;
        grid-template-columns: repeat(3, 1fr);
        gap: 10px;
    }
  
-   .emojiItem {
+.emojiItem {
        aspect-ratio: 1;
        background-size: contain;
        background-repeat: no-repeat;
        background-position: center;
        cursor: pointer;
    }
+#nameModal{ 
+    
+    border-radius: 7px;
+    border-style: none;
+    padding: 20px;
+    background-color: #4A154B;
+    
+  
+
+
+   
+   
+
+  
+}
+
+
+
+#nameModal::backdrop {
+       backdrop-filter: blur(4px);
+       background: rgba(0, 0, 0, 0.3);
+   }
+
+#nameModal form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#dialogNameInput {
+       background-color: #ffffff;   
+       color: black;               
+       border: 1px solid #E01E5A;
+       width: 100%;   
+       height: 30px;
+}

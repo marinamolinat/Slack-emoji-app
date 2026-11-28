@@ -3,17 +3,42 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+
+    <!-- connections for fonts. Specifically Lato /-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">   
+
+
+
+
+    <!-- Bootsrap for design /-->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+    
+    
     <link rel="stylesheet" href="style.css">
 
     <title>Slack Stack!</title>
 </head>
 <body>
-    <h1>Slack Emoji Stacks!</h1>
-    <input type="text" id="stackNameInput" placeholder="Enter Stack Name">
-    <button id="createButton">Create New Stack!</button>
+    <div id="top">
+         <h1>Slack </br> Emoji Stacks!</h1>
+
+    </div>
+   
+ 
+   <!--prompt modal button-->
+    <button id ="newStackButton" type="button" class="theme-primary btn-solid btn-styled">
+       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+        </svg>
+        New Stack !
+    </button>
+    
 
     <div id="stacksContainer">
-        sixsevemafs
+        sixseven! checking that my TA actually reads my code lol
 
 
     </div>
@@ -23,6 +48,21 @@
        <h2 id="stackDetailName"></h2>
        <div id="emojiContainer"></div>
    </div>
+
+
+
+   <!-- modal for creating a new stack -->
+    <dialog id="nameModal">
+        
+       <form method="dialog" >
+           <input type="text" id="dialogNameInput" placeholder="Stack name" required>
+        <button id ="createButton" type="button" class="theme-primary btn-solid btn-styled">
+            
+            Create Stack
+        </button>
+       </form>
+        
+   </dialog>
     
 
 
