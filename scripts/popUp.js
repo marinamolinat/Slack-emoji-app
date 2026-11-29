@@ -127,7 +127,7 @@ function displayStacks() {
    }
  
 
-// add fucntionality for clicking a stack
+// add fucntionality after clicking a stack
  function showStackDetail(name, emojis) {
 
        document.getElementById("stacksContainer").style.display = "none"; 
@@ -154,8 +154,22 @@ function displayStacks() {
              navigator.clipboard.writeText(emojiName); // copies emoji when clicked 
 
            });
+
+            //Funcionality to delete emoji from stack
+             div.addEventListener("contextmenu", async (e) => {
+                e.preventDefault(); // prevents the normal apperance of the context menu 
+                const data = await chrome.storage.local.get("stacks");
+                const stacks = data.stacks || {};
+                delete stacks[name][emojiName];             
+                await chrome.storage.local.set({ stacks });
+                showStackDetail(name, stacks[name]);          // re renders the stack
+            });
            container.appendChild(div);
        }
+
+
+   
+ 
 }
 
 document.getElementById("deleteButton").addEventListener("click", function()  {
