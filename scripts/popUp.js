@@ -156,5 +156,32 @@ function displayStacks() {
            });
            container.appendChild(div);
        }
-   }
+}
 
+document.getElementById("deleteButton").addEventListener("click", function()  {
+
+    const dialog = document.getElementById("confirmDialog");
+    const name = document.getElementById("title").textContent; // get name of stack
+
+    dialog.showModal();
+   
+
+
+    dialog.addEventListener("close", async () => {
+        if (dialog.returnValue === "yes") {
+
+
+            const data = await chrome.storage.local.get("stacks");
+            const stacks = data.stacks || {};
+            delete stacks[name];
+            await chrome.storage.local.set({ stacks });
+              location.reload();
+
+            
+        } 
+
+    }, { once: true });
+
+      
+
+});
