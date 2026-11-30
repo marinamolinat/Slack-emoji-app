@@ -7,99 +7,58 @@ document.getElementById("newStackButton").addEventListener("click", function() {
 
 }); 
 
+
+// fucntion to get the highlted / selected emojis using the content script
+async function getSelectedEmojis() {
+
+    // calls the Chrome API to get current active Slack tab
+    const tabs = await chrome.tabs.query({ active: true, currentWindow: true, url: "*://*.slack.com/*"  });
+    if (!tabs.length) return null;
+
+    try {
+        // sends message to content script to request the selected emojis
+        return await chrome.tabs.sendMessage(tabs[0].id, { type: "GetSelectedEmojis" });
+    } catch (e) {
+        console.log(e.message);
+        return null;
+    }
+}
+
+
 //create new stacks
-document.getElementById("createButton").addEventListener("click", function() {
-
-    let emojis = {};
-
-   
+document.getElementById("createButton").addEventListener("click", async function() {
 
     const name = document.getElementById("dialogNameInput").value.trim();
-
-
 
     // first check that the name value exists
     if (!name) {
         alert("Please enter a name for your stack.");
         return;
-    } 
+    }
 
-
+    const data = await chrome.storage.local.get("stacks");
+    const stacks = data.stacks || {}; // empty if there is no stack
 
     // check if the stack name already exists in storage
+    if (stacks[name]) {
+       alert("A stack with that name already exists !");
+       return;
+    }
 
+    const emojis = await getSelectedEmojis();
 
-    chrome.storage.local.get("stacks", function (data) {
-        const stacks = data.stacks || {}; // empty if there is no stack 
- 
-        if (stacks[name]) {
-           alert("A stack with that name already exists !");
-           return; // returns the if stack already exists 
-        }
+    // check that its not empty
+    if (emojis && Object.keys(emojis).length > 0) {
 
+        stacks[name] = emojis;  // adds emojis to new stack
 
-        // calls the Chrome API to get current active Slack tab, and passes a callback function 
-        chrome.tabs.query({ active: true, currentWindow: true, url: "*://*.slack.com/*"  }, function (tabs) {
+        await chrome.storage.local.set({ stacks: stacks });
+        console.log("saved :)) ", stacks);
+        displayStacks();
 
-        //Sends message to content script to request the text the user is slecting 
-        chrome.tabs.sendMessage(tabs[0].id,
-        { type: "GetSelectedEmojis" },
-        (response) => {
-
-        if (chrome.runtime.lastError) {
-            // in case of an error. 
-            console.log(chrome.runtime.lastError.message);
-            return;
-        }
-
-        console.log(response);
-        emojis = response;
-
-
-
-        //check that its not empty 
-        if (emojis && Object.keys(emojis).length > 0) {
-
-            chrome.storage.local.get("stacks", function (data) {
-            
-                const stacks = data.stacks || {};
-            
-                stacks[name] = response;  // adds emojis to new stack 
-            
-                chrome.storage.local.set({ stacks: stacks }, function () {
-                    console.log("saved :)) ", stacks);
-                    displayStacks();
-                });
-            
-            });
-
-            
-        } else {
-            alert("No emojis were selected. Please select some emojis in Slack before creating a stack.");
-        }
-        
-
-        }
-        );
-
-        
-
-
-    
-
-   });
-
-
-
-
-
-    });
-
-
-    
-
-
-
+    } else {
+        alert("No emojis were selected. Please select some emojis in Slack before creating a stack.");
+    }
 
 });
 
@@ -150,8 +109,20 @@ function displayStacks() {
            div.className = "emojiItem";
            div.style.backgroundImage = `url(${emojis[emojiName]})`;
            div.title = emojiName; // hovering shows the name of emoji
-           div.addEventListener("click", () => {
-             navigator.clipboard.writeText(emojiName); // copies emoji when clicked 
+
+
+           // functioanlity when emoji is clicked
+           div.addEventListener("click", async () => {
+
+            const tabs = await chrome.tabs.query({ active: true, currentWindow: true, url: "*://*.slack.com/*" });
+            if (!tabs.length) return;
+
+            // sends message to content script so it can insert the emojis
+            chrome.tabs.sendMessage(tabs[0].id, { type: "InsertEmoji", text: emojiName }); 
+       
+
+            
+            
 
            });
 
@@ -172,6 +143,8 @@ function displayStacks() {
  
 }
 
+
+// delete a stack
 document.getElementById("deleteButton").addEventListener("click", function()  {
 
     const dialog = document.getElementById("confirmDialog");
@@ -197,5 +170,31 @@ document.getElementById("deleteButton").addEventListener("click", function()  {
     }, { once: true });
 
       
+
+});
+
+
+// add emojis to a new stack
+document.getElementById("addButton").addEventListener("click", async () => {
+    const name = document.getElementById("title").textContent;
+ 
+       const emojis = await getSelectedEmojis(); 
+
+        if (!emojis || Object.keys(emojis).length === 0) {
+           alert("No emojis selected in Slack!");
+           return;
+        }
+
+        const data = await chrome.storage.local.get("stacks");
+       const stacks = data.stacks || {};
+ 
+       Object.assign(stacks[name], emojis);  // add emojis to stack
+ 
+       await chrome.storage.local.set({ stacks });
+       showStackDetail(name, stacks[name]);  // re renders when chrome.storage is done
+
+
+
+
 
 });

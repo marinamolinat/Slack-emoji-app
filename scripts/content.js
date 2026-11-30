@@ -22,7 +22,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           emojis[name] = url;       
       
                            
-        }
+      }
+
+
+  
 
         
 
@@ -30,5 +33,17 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
        sendResponse(emojis);
      }
+
+
+
+       // to insert emoji in a text field
+      if (message.type === "InsertEmoji") {
+       const el = document.activeElement;  
+
+       // if selected element is a text field, insert emoji
+       if (el && (el.isContentEditable || el.tagName === "TEXTAREA" || el.tagName === "INPUT")) {
+           document.execCommand("insertText", false, message.text);
+       }
+      }
 
 });
