@@ -134,7 +134,7 @@ body {
        background-position: center;
        cursor: pointer;
    }
-#nameModal{ 
+dialog{ 
     
     border-radius: 7px;
     border-style: none;
@@ -152,7 +152,7 @@ body {
 
 
 
-#nameModal::backdrop {
+dialog::backdrop {
        backdrop-filter: blur(4px);
        background: rgba(0, 0, 0, 0.3);
    }
@@ -192,7 +192,7 @@ body {
     height: 90%;
 }
 
-#buttonBar button {
+.myButtons {
 
     background-color: #E01E5A;
     color: white;
